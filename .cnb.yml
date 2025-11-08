@@ -1,0 +1,13 @@
+main:
+  push:
+    - imports:
+        - https://cnb.cool/smartworkflow/environment/-/blob/main/develop/git_envs.yml  
+      stages:
+        - name: sync to github
+          image: tencentcom/git-sync
+          settings:
+            target_url: https://github.com/actors315/go-backend-skeleton.git
+            auth_type: https
+            username: ${GITHUB_USERNAME}  
+            password: ${GITHUB_TOKEN}
+            branch: main
