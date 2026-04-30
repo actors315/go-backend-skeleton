@@ -30,6 +30,11 @@ func NewApplication() *Application {
 	if err != nil {
 		log.Fatal("Failed to connect to database:", err)
 	}
+
+	// Run database migrations
+	if err := db.Migrate(); err != nil {
+		log.Fatal("Failed to run database migrations:", err)
+	}
 	
 	return &Application{
 		Router: router,
